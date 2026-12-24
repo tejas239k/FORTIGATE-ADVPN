@@ -1,0 +1,33 @@
+config firewall policy
+    edit 2
+        set name "LAN-TO-TUNNEL"
+        set srcintf "port2"
+        set dstintf "OVERLAY"
+        set action accept
+        set srcaddr "LAN_SUBNET"
+        set dstaddr "DELHI_SUBNET" "MUMBAI_SUBNET"
+        set schedule "always"
+        set service "ALL"
+    next
+    edit 3
+        set name "TUNNEL-TO-LAN"
+        set srcintf "OVERLAY"
+        set dstintf "port2"
+        set action accept
+        set srcaddr "DELHI_SUBNET" "MUMBAI_SUBNET"
+        set dstaddr "LAN_SUBNET"
+        set schedule "always"
+        set service "ALL"
+    next 
+    edit 1
+        set name "LAN-TO-WAN"
+        set srcintf "port2"
+        set dstintf "UNDERLAY"
+        set action accept
+        set srcaddr "LAN_SUBNET"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set nat enable
+    next 
+end

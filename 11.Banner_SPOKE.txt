@@ -1,0 +1,36 @@
+config system global
+set pre-login-banner enable
+set post-login-banner enable
+end
+config system replacemsg admin "pre_admin-disclaimer-text"
+
+    set buffer "[ RESTRICTED LAB ENVIRONMENT — AUTHORIZED ENGINEERS ONLY ]
+
+Welcome to the sandbox. This appliance exists to break topologies gracefully before they ever touch production. By authenticating, you consent to:
+
+Full packet visibility, zero expectation of privacy, and occasional unexplained RTOs.
+
+Respecting the sacred rule: always blame DNS first, BGP second, and the physical cable last.
+
+Keeping your loopback interfaces clean and your commit history cleaner.
+
+If you do not belong here, kindly click Decline and let the TCP RST carry you home."
+
+end
+ 
+config system replacemsg admin "post_admin-disclaimer-text"
+
+    set buffer '/// ADJACENCY ESTABLISHED: WELCOME INSIDE ///
+
+You have passed authentication. From this point forward, every route you inject, policy you reorder, and diagnose sniffer packet you forget to stop is officially on you.
+
+Before editing production-style policies, ask yourself: "Did I take a backup, or do I just love adrenaline?"
+
+If you lock yourself out on the management interface, the console cable is your only true friend.
+
+Clicking Accept acknowledges that silent drops are still drops, and any/any is only funny in a lab.
+
+Good luck. May your convergence be fast and your RTOs be zero.'
+
+end
+ 

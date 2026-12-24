@@ -1,0 +1,76 @@
+config system global
+    set alias "FortiGate-40F"
+    set gui-auto-upgrade-setup-warning disable
+    set hostname "PUNE"
+    set switch-controller enable
+    set timezone "Asia/Kolkata"
+end
+config system interface
+    edit "port1"
+        set vdom "root"
+        set mode dhcp
+        set allowaccess ping https ssh http fgfm
+        set type physical
+        set snmp-index 1
+    next
+    edit "port2"
+        set vdom "root"
+        set ip 10.20.10.1 255.255.255.0
+        set allowaccess ping
+        set type physical
+        set alias "LAN"
+        set device-identification enable
+        set device-user-identification disable
+        set lldp-transmission enable
+        set role lan
+        set snmp-index 2
+    next
+    edit "port3"
+        set vdom "root"
+        set ip 121.64.78.1 255.255.255.252
+        set allowaccess ping
+        set type physical
+        set alias "ISP1"
+        set lldp-reception enable
+        set role wan
+        set snmp-index 3
+    next 
+    edit "port4"
+        set vdom "root"
+        set ip 122.64.78.1 255.255.255.252
+        set allowaccess ping
+        set type physical
+        set alias "ISP2"
+        set lldp-reception enable
+        set role wan
+        set snmp-index 4
+    next 
+    edit "PUNE_1"
+        set vdom "root"
+        set allowaccess ping
+        set type tunnel
+        set snmp-index 9
+        set interface "port3"
+    next 
+    edit "PUNE_2"
+        set vdom "root"
+        set allowaccess ping
+        set type tunnel
+        set snmp-index 10
+        set interface "port4"
+    next 
+end
+config system dhcp server
+edit 2
+        set dns-service default
+        set default-gateway 10.20.10.1
+        set netmask 255.255.255.0
+        set interface "port2"
+        config ip-range
+            edit 1
+                set start-ip 10.20.10.2
+                set end-ip 10.20.10.254
+            next
+        end
+    next 
+end

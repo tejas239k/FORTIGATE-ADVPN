@@ -1,0 +1,44 @@
+config vpn ipsec phase1-interface
+    edit "PUNE_1"
+        set interface "port3"
+        set ike-version 2
+        set peertype any
+        set net-device enable
+        set mode-cfg enable
+        set proposal des-sha1
+        set add-route disable
+        set localid "qwerty"
+        set dhgrp 14
+        set auto-discovery-receiver enable
+        set remote-gw 103.126.78.1
+        set psksecret ENC +eST8/QQYEpJeY1j92fqtAliPj1ZaroQ82wKHpzQbuRuesFZ3JyQVlWqggd4vTzGihzKlFDtxStTrtP065u5B9rJO550dSsnv4bNrtVtXyRD4rDVEo8pcGFoc6iDcRFKh5THf1sjnarBVy8nTr2jH4Mr3LwA8aMsQIoYeZXQEcjYLN35kzanifGVEPSqN0gsvf7vUA==
+    next
+    edit "PUNE_2"
+        set interface "port4"
+        set ike-version 2
+        set peertype any
+        set net-device enable
+        set mode-cfg enable
+        set proposal des-sha1
+        set add-route disable
+        set localid "qwerty"
+        set dhgrp 14
+        set auto-discovery-receiver enable
+        set remote-gw 203.126.78.1
+        set psksecret ENC a/1EjCevhnbqLqgAUxCp5JyF8VvYYAgTSRdE5MNofVme71dlgVmwN1g5RE/RUySlvFk9vib7CjVwTyra4uKmG9gmcOeiiKMm+g5jmFf06v8IUlqfmpV4s/Gj6OI1MT2/XPbybEq9oAg5fEN00jm0QnGgTUsRezqBulyQHba9Axl/xwcsJdYqfNfqOaWDMDo254XTHQ==
+    next 
+end
+config vpn ipsec phase2-interface
+    edit "PUNE_1"
+        set phase1name "PUNE_1"
+        set proposal des-sha256
+        set dhgrp 14
+        set auto-negotiate enable
+    next
+    edit "PUNE_2"
+        set phase1name "PUNE_2"
+        set proposal des-sha256
+        set dhgrp 14
+        set auto-negotiate enable
+    next
+end
