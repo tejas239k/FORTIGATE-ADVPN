@@ -1,0 +1,35 @@
+config system global
+    set pre-login-banner enable
+    set post-login-banner enable
+end
+
+config system replacemsg admin "pre_admin-disclaimer-text"
+    set buffer "[ CORE HUB NODE — RESTRICTED LAB ENVIRONMENT ]
+
+You are knocking on the door of the Hub. Everything flows through here overlays, shortcuts, BGP reflections, and every single packet your spokes refuse to take responsibility for.
+
+By authenticating, you acknowledge:
+
+1. One careless edit here does not just drop a branch it takes down the entire fabric in glorious symmetry.
+2. Full session logging is active, zero expectation of privacy, and your next-hop decisions will be judged.
+3. Rule of the Core: Check the routing table before blaming the ISP, and verify the shortcut before blaming the Hub.
+
+If you do not hold the keys to the core, click Decline and let the TCP RST carry you back to the edge."
+end
+
+config system replacemsg admin "post_admin-disclaimer-text"
+    set buffer '/// ROUTE REFLECTOR REACHED: HANDLE WITH PRECISION ///
+
+You are now inside the Hub. From this moment on, every BGP neighbor you bounce, Phase 1 you tweak, and hairpin policy you disable becomes an instant topology-wide learning experience.
+
+Before pressing Enter on any CLI block, pause and ask yourself: "Is this a maintenance window, or am I about to explain why all spokes went red?"
+
+Remember:
+- Backups are cheaper than rebuilding ADVPN overlays from memory.
+- Leave debug flows running long enough and the Hub will teach you what CPU 99% feels like.
+- If you drop your own management tunnel, start walking toward the console port.
+
+Clicking Accept confirms you respect the control plane, fear the fat-finger, and keep your route-maps clean.
+
+Proceed carefully. May your tunnels stay established, your shortcuts stay dynamic, and your spokes never hairpin unnecessarily.'
+end

@@ -1,0 +1,44 @@
+config router route-map
+    edit "SLA_OK_H1_MPLS"
+        config rule
+            edit 2
+                set set-community "64520:11"
+            next
+        end
+    next
+    edit "SLA_OK_OVMUM_ILL1"
+        config rule
+            edit 1
+                set set-community "64520:12"
+            next
+        end
+    next
+    edit "SLA_OK_OVMUM_ILL2"
+        config rule
+            edit 1
+                set set-community "64520:13"
+            next
+        end
+    next
+    edit "SLA_FAIL_BGP_Health_Check"
+        config rule
+            edit 1
+                set set-community "64520:100"
+            next
+        end
+    next
+    edit "ROUTE_MAP"
+        config rule
+            edit 10
+                set match-ip-address "BGP-OUT-ONLY"
+            next
+        end
+    next
+    edit "DC_MPLS_ROUTE_MAP"
+        config rule
+            edit 1
+                set match-ip-address "DC_MPLS"
+            next
+        end
+    next
+end

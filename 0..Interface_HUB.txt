@@ -1,0 +1,121 @@
+config system global
+    set alias "FortiGate-40F"
+    set gui-auto-upgrade-setup-warning disable
+    set hostname "MUMBAI"
+    set switch-controller enable
+    set timezone "Asia/Kolkata"
+end
+config system interface
+    edit "port1"
+        set vdom "root"
+        set mode dhcp
+        set allowaccess ping https ssh http fgfm
+        set type physical
+        set alias "MGMT"
+        set device-identification enable
+        set lldp-transmission enable
+        set role lan
+        set snmp-index 1
+        set macaddr 02:00:00:00:00:99
+    next
+    edit "port2"
+        set vdom "root"
+        set ip 10.20.110.1 255.255.255.0
+        set allowaccess ping
+        set type physical
+        set alias "LAN"
+        set device-identification enable
+        set lldp-transmission enable
+        set role lan
+        set snmp-index 2
+    next 
+    edit "port3"
+        set vdom "root"
+        set ip 172.16.48.1 255.255.255.0
+        set allowaccess ping
+        set type physical
+        set alias "DMZ"
+        set device-identification enable
+        set lldp-transmission enable
+        set role lan
+        set snmp-index 3
+    next 
+    edit "port4"
+        set vdom "root"
+        set ip 103.126.78.1 255.255.255.252
+        set allowaccess ping
+        set type physical
+        set alias "ISP1"
+        set lldp-reception enable
+        set role wan
+        set snmp-index 4
+    next 
+    edit "port5"
+        set vdom "root"
+        set ip 203.126.78.1 255.255.255.252
+        set allowaccess ping
+        set type physical
+        set alias "ISP2"
+        set lldp-reception enable
+        set role wan
+        set snmp-index 5
+    next 
+    edit "port6"
+        set vdom "root"
+        set type physical
+        set snmp-index 6
+    next  
+    edit "MUMBAI_1"
+        set vdom "root"
+        set ip 10.250.251.1 255.255.255.255
+        set allowaccess ping
+        set type tunnel
+        set remote-ip 10.250.251.2 255.255.255.0
+        set snmp-index 11
+        set interface "port4"
+    next 
+    edit "MUMBAI_2"
+        set vdom "root"
+        set ip 10.250.252.1 255.255.255.255
+        set allowaccess ping
+        set type tunnel
+        set remote-ip 10.250.252.2 255.255.255.0
+        set snmp-index 12
+        set interface "port5"
+    next 
+    edit "SERVER_LOOPBACK"
+        set vdom "root"
+        set ip 172.16.98.99 255.255.255.255
+        set allowaccess ping
+        set type loopback
+        set alias "SERVER_LOOPBACK"
+        set role lan
+        set snmp-index 13
+    next 
+end
+config system dhcp server
+edit 2
+        set dns-service default
+        set default-gateway 10.20.110.1
+        set netmask 255.255.255.0
+        set interface "port2"
+        config ip-range
+            edit 1
+                set start-ip 10.20.110.2
+                set end-ip 10.20.110.254
+            next
+        end
+    next 
+    edit 3
+        set dns-service default
+        set default-gateway 172.16.48.1
+        set netmask 255.255.255.0
+        set interface "port3"
+        config ip-range
+            edit 1
+                set start-ip 172.16.48.2
+                set end-ip 172.16.48.254
+            next
+        end
+    next 
+end

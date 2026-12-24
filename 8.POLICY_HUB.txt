@@ -1,0 +1,63 @@
+config firewall policy
+    edit 6
+        set name "OVERLAY-TO-OVERLAY"
+        set srcintf "OVERLAY"
+        set dstintf "OVERLAY"
+        set action accept
+        set srcaddr "DELHI_SUBNET" "PUNE-SUBNET"
+        set dstaddr "DELHI_SUBNET" "PUNE-SUBNET"
+        set schedule "always"
+        set service "ALL"
+    next
+    edit 5
+        set name "DMZ-ACCESS"
+        set srcintf "OVERLAY"
+        set dstintf "port3"
+        set action accept
+        set srcaddr "SPOKES"
+        set dstaddr "SERVER-SUBNETS" "DMZ_SUBNET"
+        set schedule "always"
+        set service "ALL"
+    next 
+    edit 3
+        set name "TUNNEL-TO-LAN"
+        set srcintf "OVERLAY"
+        set dstintf "port2"
+        set action accept
+        set srcaddr "SPOKES"
+        set dstaddr "LAN_SUBNET"
+        set schedule "always"
+        set service "ALL"
+    next 
+    edit 4
+        set name "OVERLAY-TO-LOOPBACK"
+        set srcintf "OVERLAY" "SERVER_LOOPBACK"
+        set dstintf "SERVER_LOOPBACK" "OVERLAY"
+        set action accept
+        set srcaddr "SERVER_LOOPBACK address" "SPOKES"
+        set dstaddr "SERVER_LOOPBACK address" "SPOKES"
+        set schedule "always"
+        set service "ALL"
+    next 
+    edit 2
+        set name "LAN-TO-TUNNEL"
+        set srcintf "port2"
+        set dstintf "OVERLAY"
+        set action accept
+        set srcaddr "LAN_SUBNET"
+        set dstaddr "SPOKES"
+        set schedule "always"
+        set service "ALL"
+    next 
+    edit 1
+        set name "LAN-TO-WAN"
+        set srcintf "port2"
+        set dstintf "UNDERLAY"
+        set action accept
+        set srcaddr "LAN_SUBNET"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set nat enable
+    next 
+end

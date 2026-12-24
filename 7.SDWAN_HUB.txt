@@ -1,0 +1,65 @@
+config system sdwan
+    set status enable
+    config zone
+        edit "virtual-wan-link"
+        next
+        edit "SASE"
+        next
+        edit "UNDERLAY"
+        next
+        edit "OVERLAY"
+        next
+    end
+    config members
+        edit 1
+            set interface "port4"
+            set zone "UNDERLAY"
+            set gateway 103.126.78.2
+            set cost 5
+        next
+        edit 2
+            set interface "port5"
+            set zone "UNDERLAY"
+            set gateway 203.126.78.2
+            set cost 10
+        next
+        edit 3
+            set interface "MUMBAI_1"
+            set zone "OVERLAY"
+        next
+        edit 4
+            set interface "MUMBAI_2"
+            set zone "OVERLAY"
+        next
+    end  
+    config health-check
+        edit "INT_SLA"
+            set server "8.8.8.8"
+            set members 1 2
+            config sla
+                edit 1
+                next
+            end
+        next
+    end  
+    config service
+        edit 2
+            set name "HUB-CONNECTIVITY"
+            set dst "DELHI_SUBNET" "PUNE-SUBNET"
+            set src "DELHI_SUBNET" "PUNE-SUBNET"
+            set priority-zone "OVERLAY"
+        next
+        edit 1
+            set name "INTERNET"
+            set mode sla
+            set dst "all"
+            set src "LAN_SUBNET"
+            config sla
+                edit "INT_SLA"
+                    set id 1
+                next
+            end
+            set priority-zone "UNDERLAY"
+        next
+    end  
+end

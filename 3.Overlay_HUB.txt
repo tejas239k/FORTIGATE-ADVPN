@@ -1,0 +1,54 @@
+config vpn ipsec phase1-interface
+    edit "MUMBAI_1"
+        set type dynamic
+        set interface "port4"
+        set ike-version 2
+        set peertype one
+        set net-device disable
+        set mode-cfg enable
+        set proposal des-sha1
+        set add-route disable
+        set dpd on-idle
+        set dhgrp 14
+        set auto-discovery-sender enable
+        set peerid "qwerty"
+        set ipv4-start-ip 10.250.251.2
+        set ipv4-end-ip 10.250.251.20
+        set ipv4-netmask 255.255.255.0
+        set psksecret ENC MPLZaXKmxfSZwJHtTtNcYj+iGsDDYebhhXvz/zCkF3IujvklFg5QNyys2qMkPE+MnyimWaxvNKfJx5dAeKx0TSDLhiWSY6s7yl8hvZFos1WgnC/xgGGV7wdc5U1PvGwdaj/nUSYu87h9yYDo24eMqSGcTlyG2/IJzJ2OH4If+mkOLvRIGKLIwkOu76MgFNelt3CQfw==
+        set dpd-retryinterval 60
+    next 
+    edit "MUMBAI_2"
+        set type dynamic
+        set interface "port5"
+        set ike-version 2
+        set peertype one
+        set net-device disable
+        set mode-cfg enable
+        set proposal des-sha1
+        set add-route disable
+        set dpd on-idle
+        set dhgrp 14
+        set auto-discovery-sender enable
+        set peerid "qwerty"
+        set ipv4-start-ip 10.250.252.2
+        set ipv4-end-ip 10.250.252.20
+        set ipv4-netmask 255.255.255.0
+        set psksecret ENC LJRHVBpmZrWtkQS4NhEBP25bsUKzqGfQp1suaDya+ZXjd18mlz1ck9FamjcGfhyBd2R2u2rhTrFr2LX08VkZc6LA0+AzY2OyEDE/aBCd8QsgiQXYHLDMqDSs1Wf6wq3hAieDlO7n825aF2g5MUN1WUpybZqF6nWsttN19g/jFd0Fv3ZSxmRvP/kTcfhOI6POmjsMsA==
+        set dpd-retryinterval 60
+    next 
+end
+config vpn ipsec phase2-interface
+    edit "MUMBAI_1"
+        set phase1name "MUMBAI_1"
+        set proposal des-sha256
+        set dhgrp 14
+        set keepalive enable
+    next
+    edit "MUMBAI_2"
+        set phase1name "MUMBAI_2"
+        set proposal des-sha256
+        set dhgrp 14
+        set keepalive enable
+    next
+end

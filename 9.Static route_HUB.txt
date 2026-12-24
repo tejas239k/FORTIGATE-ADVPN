@@ -1,0 +1,11 @@
+config router static
+    edit 1
+        set distance 1
+        set sdwan-zone "UNDERLAY"
+    next
+    edit 2
+        set dst 192.168.80.0 255.255.255.0
+        set gateway 172.16.48.2
+        set device "port3"
+    next
+end
